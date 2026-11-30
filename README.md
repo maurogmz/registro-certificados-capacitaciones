@@ -78,8 +78,16 @@ forge coverage              # cobertura
 | Transacción de despliegue | 0x7ecec6c4763bbaf286220753a20d9ed51f9f41f0e15e752accefe53eec17816e |
 | Código verificado | https://sepolia.etherscan.io/address/0x458919252fAFB8F03b643E93F2cfA57d2C96f191#code |
 | Compilador | solc 0.8.39, optimizador activado (200 runs) |
+| Administrador | 0xfc47cde5d503eb2Ad1C9658700183CFDD91Fc763 |
+| Bloque | 12239842 |
+| Costo del despliegue | 0.000773570875526999 ETH (8.251.421 gas a 0.093750019 gwei) |
 
-```bash
+El contrato se desplegó con el script de Foundry, firmando con una cuenta guardada en el keystore local. La salida completa del comando queda abajo como referencia.
+
+<details>
+<summary>Salida del despliegue</summary>
+
+```text
 $ forge script script/RegistroCapacitaciones.s.sol:RegistroCapacitacionesScript --rpc-url $SEPOLIA_RPC_URL --account mauro --broadcast --skip-simulation
 Enter keystore password:
 [⠊] Compiling...
@@ -96,8 +104,15 @@ registro: contract RegistroCapacitaciones 0x458919252fAFB8F03b643E93F2cfA57d2C96
   Administrador: 0xfc47cde5d503eb2Ad1C9658700183CFDD91Fc763
 
 SKIPPING ON CHAIN SIMULATION.
-                                                                                                                                                                ##### sepolia                                                                                                                                                   ✅  [Success] Hash: 0x7ecec6c4763bbaf286220753a20d9ed51f9f41f0e15e752accefe53eec17816e                                                                          Contract: RegistroCapacitaciones                                                                                                                                Contract Address: 0x458919252fAFB8F03b643E93F2cfA57d2C96f191                                                                                                    Block: 12239842                                                                                                                                                 Paid: 0.000773570875526999 ETH (8251421 gas * 0.093750019 gwei)                                                                                                                                                                                                                                                                 
-✅ Sequence #1 on sepolia | Total Paid: 0.000773570875526999 ETH (8251421 gas * avg 0.093750019 gwei)                                                                                                                                                                                                                           
+
+##### sepolia
+✅  [Success] Hash: 0x7ecec6c4763bbaf286220753a20d9ed51f9f41f0e15e752accefe53eec17816e
+Contract: RegistroCapacitaciones
+Contract Address: 0x458919252fAFB8F03b643E93F2cfA57d2C96f191
+Block: 12239842
+Paid: 0.000773570875526999 ETH (8251421 gas * 0.093750019 gwei)
+
+✅ Sequence #1 on sepolia | Total Paid: 0.000773570875526999 ETH (8251421 gas * avg 0.093750019 gwei)
 
 ==========================
 
@@ -106,18 +121,35 @@ ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
 Deployed contracts (chain 11155111):
   RegistroCapacitaciones  0x458919252fAFB8F03b643E93F2cfA57d2C96f191
 
-Transactions saved to: C:/Users/gomez/Desktop/Proyectos/registro-certificados-capacitaciones\broadcast\RegistroCapacitaciones.s.sol\11155111\run-latest.json
+Transactions saved to: broadcast/RegistroCapacitaciones.s.sol/11155111/run-latest.json
 
-Sensitive values saved to: C:/Users/gomez/Desktop/Proyectos/registro-certificados-capacitaciones/cache\RegistroCapacitaciones.s.sol\11155111\run-latest.json
+Sensitive values saved to: cache/RegistroCapacitaciones.s.sol/11155111/run-latest.json
 ```
+
+</details>
 
 ### Desplegar una nueva instancia
 
-El despliegue se firma con MetaMask: el comando abre una pestaña del navegador para aprobar la transacción. Antes de ejecutarlo, copiá `.env.example` a `.env` y completá `SEPOLIA_RPC_URL` y `ETHERSCAN_API_KEY`.
+Antes de desplegar, copiá `.env.example` a `.env`, completá `SEPOLIA_RPC_URL` y `ETHERSCAN_API_KEY` y cargá las variables:
 
 ```bash
-cp .env.example .env        # completar SEPOLIA_RPC_URL y ETHERSCAN_API_KEY
+cp .env.example .env
 source .env
+```
+
+La cuenta que firma el despliegue queda como administradora del contrato. Hay dos formas de firmar.
+
+Con una cuenta del keystore de Foundry, que es la opción que se usó en Sepolia. El comando pide la contraseña del keystore:
+
+```bash
+forge script script/RegistroCapacitaciones.s.sol:RegistroCapacitacionesScript \
+  --rpc-url $SEPOLIA_RPC_URL --account <nombre_keystore> --broadcast \
+  --verify --etherscan-api-key $ETHERSCAN_API_KEY
+```
+
+Con MetaMask. El comando abre una pestaña del navegador para aprobar la transacción:
+
+```bash
 forge create src/RegistroCapacitaciones.sol:RegistroCapacitaciones \
   --rpc-url $SEPOLIA_RPC_URL --browser --broadcast \
   --verify --etherscan-api-key $ETHERSCAN_API_KEY
